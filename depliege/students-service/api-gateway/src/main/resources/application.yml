@@ -1,0 +1,34 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: students-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/students/**
+          filters:
+            - StripPrefix=1  # 👈 Quita "/api" antes de reenviar
+        - id: lessons-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/lessons/**
+          filters:
+            - StripPrefix=1  # 👈 Quita "/api" antes de reenviar
+
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+  main:
+    web-application-type: reactive
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

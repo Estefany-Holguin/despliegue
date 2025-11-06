@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: lessons-service
+
+  r2dbc:
+    url: r2dbc:mariadb://localhost:3306/agenda
+    username: root
+    password:
+
+  sql:
+    init:
+      mode: always
+      platform: mysql
